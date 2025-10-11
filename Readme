@@ -1,100 +1,75 @@
-# MPSK-Sim：基于 Python 的图像 MPSK 传输系统仿真
+# 通信原理课程设计（2023-2024）
 
-## 📖 项目简介
-MPSK-Sim 是一款用于图像传输的多相位键控（MPSK）仿真系统，旨在模拟图像在 MPSK 调制下的传输过程。  
-本项目为 2023-2024 学年《通信原理》课程设计成果，使用 Python + PyQt5 实现，并附带图形化界面。
+本仓库为2023-2024学年《通信原理》课程设计项目，全部代码采用 Python 语言编写。
 
-## ✨ 功能特性
-- 图像传输仿真：支持 JPG、PNG 等常见格式
-- 图形用户界面：基于 PyQt5，零命令行操作
-- 模块化代码：调制/信道/解调均独立封装，易扩展
-- 参数实时可调：阶数 M、信噪比 EbN0 等可滑动配置
+## 项目简介
 
-## 🛠 技术栈
-| 类别     | 选型               |
-|----------|--------------------|
-| 语言     | Python 3.8+        |
-| GUI      | PyQt5              |
-| 数值计算 | NumPy              |
-| 绘图     | Matplotlib         |
-| 打包     | requirements.txt   |
+本项目旨在实现和演示通信原理相关的基础理论与算法，包括但不限于调制解调、信号处理、误码率分析等内容。项目内容覆盖了通信原理课程中的核心知识点，适合相关专业的同学学习和参考。
 
-## 📂 目录结构
-```
-MPSK-Sim/
-├── assets/                   # 静态资源
-│   ├── car.jpg
-│   ├── rc.jpg
-│   ├── rc_small.jpg
-│   ├── planck.jpg
-│   └── background.jpg
-├── ui/
-│   ├── main.ui               # Qt Designer 界面文件
-│   └── resource.qrc
-├── src/
-│   ├── main.py               # 入口程序（原 tttest.py）
-│   ├── resource_rc.py        # pyrcc5 编译后的资源
-│   └── modulator.py          # MPSK 调制/解调核心
-├── requirements.txt
-└── README.md
-```
+## 主要功能
 
-## 🚀 快速开始
-1. 克隆仓库  
+- 各类调制方式的实现（如BPSK、QPSK等）
+- 基带信号的生成与分析
+- 加噪声仿真，误码率（BER）统计
+- 信道建模与仿真
+- 信号可视化（波形、星座图等）
+
+> 注：具体实现功能请根据你的项目实际内容进行调整。
+
+## 环境依赖
+
+- Python 3.7 及以上
+- NumPy
+- Matplotlib
+- 其他依赖库请参考 `requirements.txt`
+
+## 使用方法
+
+1. 克隆仓库：
+
    ```bash
-   git clone https://github.com/silentmomo03/MPSK-Sim.git
-   cd MPSK-Sim
+   git clone https://github.com/silentmomo03/MPSK-.git
+   cd MPSK-
    ```
 
-2. 创建并激活虚拟环境（可选但推荐）  
-   ```bash
-   python -m venv venv
-   source venv/bin/activate   # Windows 用 venv\Scripts\activate
-   ```
+2. 安装依赖：
 
-3. 安装依赖  
    ```bash
    pip install -r requirements.txt
    ```
 
-4. 运行程序  
+3. 运行示例脚本：
+
    ```bash
-   python src/main.py
+   python main.py
    ```
 
-5. 使用说明  
-   1. 启动后点击「选择图片」加载本地图像；  
-   2. 在右侧面板调整 MPSK 阶数 M、EbN0；  
-   3. 点击「开始仿真」即可看到星座图、BER 曲线及还原图像；  
-   4. 若想修改界面，请使用 Qt Designer 打开 `ui/main.ui`，**不要**直接编辑 `resource_rc.py`。
+   具体脚本和使用方法请参考项目中的各个 `.py` 文件注释。
 
-## 📈 实验结果示例
-| 原图 | M=4, EbN0=10 dB | M=8, EbN0=14 dB |
-|------|-----------------|-----------------|
-|![car](assets/car.jpg)|![car_4](docs/result_m4.png)|![car_8](docs/result_m8.png)|
+## 目录结构
 
-*完整结果见 `docs/` 目录下的 BER 曲线与视觉对比图。*
-
-## 🤝 贡献指南
-欢迎提 Issue 和 PR！  
-代码风格请遵循 [PEP8](https://pep8.org)，提交前执行：
-
-```bash
-flake8 src --max-line-length=88
+```
+.
+├── main.py              # 主程序入口
+├── modulation.py        # 调制解调相关代码
+├── channel.py           # 信道仿真
+├── utils.py             # 工具函数
+├── requirements.txt     # 依赖库列表
+└── README.md            # 项目说明文件
 ```
 
-## 📜 许可证
-MIT © 2024 silentmomo03
+> 请根据实际文件结构进行修改和补充。
 
-## 📬 联系方式
-- GitHub Issues：[https://github.com/silentmomo03/MPSK-Sim/issues](https://github.com/silentmomo03/MPSK-Sim/issues)  
-- 邮箱：silentmomo03@example.com
+## 参考资料
 
-## 🙏 致谢
-感谢 PyQt5、NumPy、Matplotlib 等开源项目提供的强力支持。
-```
+- 《通信原理》教材
+- NumPy 官方文档
+- Matplotlib 官方文档
 
-使用方法  
-1. 把上面整段代码保存为 `README.md` 并推到仓库根目录；  
-2. 若坚持保留中文文件名，务必保证仓库、本地、Python 三者统一为 UTF-8 编码，否则 Windows 用户 `git clone` 仍可能报错；  
-3. 如果之前已经生成过 `resource_rc.py`，重新用 `pyrcc5 resource.qrc -o resource_rc.py` 编译一次即可。
+## 联系方式
+
+如有问题或建议，欢迎通过 Issues 反馈或邮件联系作者。
+
+---
+
+**版权所有 © 2023-2024 silentmomo03**
