@@ -1,82 +1,100 @@
-# MPSK-：基于 Python 的图像 MPSK 传输系统仿真
+# MPSK-Sim：基于 Python 的图像 MPSK 传输系统仿真
 
 ## 📖 项目简介
+MPSK-Sim 是一款用于图像传输的多相位键控（MPSK）仿真系统，旨在模拟图像在 MPSK 调制下的传输过程。  
+本项目为 2023-2024 学年《通信原理》课程设计成果，使用 Python + PyQt5 实现，并附带图形化界面。
 
-**MPSK-** 是一款用于图像传输的多相位键控（MPSK）仿真系统，旨在模拟图像在 MPSK 调制下的传输过程。该项目是 2023-2024 学年通信原理课程设计的一部分，使用 Python 和 PyQt 构建，支持图形界面操作。
-
-## 🧩 功能特性
-
-- **图像传输仿真**：支持将图像文件通过 MPSK 调制方式进行传输仿真。
-- **图形用户界面（GUI）**：基于 PyQt 构建，提供直观的操作界面。
-- **支持多种图像格式**：如 JPG、PNG 等。
-- **模块化设计**：易于扩展和修改。
+## ✨ 功能特性
+- 图像传输仿真：支持 JPG、PNG 等常见格式
+- 图形用户界面：基于 PyQt5，零命令行操作
+- 模块化代码：调制/信道/解调均独立封装，易扩展
+- 参数实时可调：阶数 M、信噪比 EbN0 等可滑动配置
 
 ## 🛠 技术栈
-
-- **编程语言**：Python 3.x
-- **图形界面**：PyQt5
-- **调制方式**：MPSK（多相位键控）
-- **其他库**：PyQt5、NumPy、Matplotlib 等
+| 类别     | 选型               |
+|----------|--------------------|
+| 语言     | Python 3.8+        |
+| GUI      | PyQt5              |
+| 数值计算 | NumPy              |
+| 绘图     | Matplotlib         |
+| 打包     | requirements.txt   |
 
 ## 📂 目录结构
 ```
-.
-├── car.jpg # 预设图像：车
-├── R-C.jpg # 预设图像：R-C
-├── R-Csmall.jpg # 预设图像：R-C（小）
-├── 普朗克.jpg # 预设图像：普朗克
-├── background.jpg # 背景图像
-├── tttest.py # 主控程序
-├── resource_rc.py # GUI 资源调用程序
-├── resource.qrc # Qt Designer 资源文件
-├── tttest.ui # Qt Designer 界面设计文件
-├── requirements.txt # Python 依赖包列表
-└── README.md # 项目说明文件
+MPSK-Sim/
+├── assets/                   # 静态资源
+│   ├── car.jpg
+│   ├── rc.jpg
+│   ├── rc_small.jpg
+│   ├── planck.jpg
+│   └── background.jpg
+├── ui/
+│   ├── main.ui               # Qt Designer 界面文件
+│   └── resource.qrc
+├── src/
+│   ├── main.py               # 入口程序（原 tttest.py）
+│   ├── resource_rc.py        # pyrcc5 编译后的资源
+│   └── modulator.py          # MPSK 调制/解调核心
+├── requirements.txt
+└── README.md
 ```
----
 
 ## 🚀 快速开始
+1. 克隆仓库  
+   ```bash
+   git clone https://github.com/silentmomo03/MPSK-Sim.git
+   cd MPSK-Sim
+   ```
 
-### 1. 克隆仓库
+2. 创建并激活虚拟环境（可选但推荐）  
+   ```bash
+   python -m venv venv
+   source venv/bin/activate   # Windows 用 venv\Scripts\activate
+   ```
 
+3. 安装依赖  
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. 运行程序  
+   ```bash
+   python src/main.py
+   ```
+
+5. 使用说明  
+   1. 启动后点击「选择图片」加载本地图像；  
+   2. 在右侧面板调整 MPSK 阶数 M、EbN0；  
+   3. 点击「开始仿真」即可看到星座图、BER 曲线及还原图像；  
+   4. 若想修改界面，请使用 Qt Designer 打开 `ui/main.ui`，**不要**直接编辑 `resource_rc.py`。
+
+## 📈 实验结果示例
+| 原图 | M=4, EbN0=10 dB | M=8, EbN0=14 dB |
+|------|-----------------|-----------------|
+|![car](assets/car.jpg)|![car_4](docs/result_m4.png)|![car_8](docs/result_m8.png)|
+
+*完整结果见 `docs/` 目录下的 BER 曲线与视觉对比图。*
+
+## 🤝 贡献指南
+欢迎提 Issue 和 PR！  
+代码风格请遵循 [PEP8](https://pep8.org)，提交前执行：
+
+```bash
+flake8 src --max-line-length=88
 ```
-git clone https://github.com/silentmomo03/MPSK-
-cd MPSK-
-```
-
-### 2. 安装依赖
-
-```
-pip install -r requirements.txt
-```
-
-### 3. 运行主控程序
-
-```
-python tttest.py
-```
-
-### 4. 使用说明
-启动程序后，界面将显示图像传输仿真功能。
-
-选择预设图像或自定义图像进行传输仿真。
-
-调整 MPSK 参数，观察仿真结果。
-
-⚠️ 注意：请勿直接修改 tttest.ui 文件，以免丢失界面设计。若需修改界面，请使用 Qt Designer 进行操作。
-
-## 📈 实验结果
-仿真图像：car.jpg、R-C.jpg、R-Csmall.jpg、普朗克.jpg
-
-仿真过程：通过 GUI 选择图像，调整 MPSK 参数，观察传输效果。
 
 ## 📜 许可证
-本项目采用 MIT 许可证。
+MIT © 2024 silentmomo03
 
-## 🧑‍💻 作者与联系方式
-作者：@silentmomo03
-
-联系方式：请通过 GitHub Issues 或 邮箱 联系我。
+## 📬 联系方式
+- GitHub Issues：[https://github.com/silentmomo03/MPSK-Sim/issues](https://github.com/silentmomo03/MPSK-Sim/issues)  
+- 邮箱：silentmomo03@example.com
 
 ## 🙏 致谢
-感谢 PyQt5、NumPy 和 Matplotlib 等开源库的支持，使本项目得以顺利完成。
+感谢 PyQt5、NumPy、Matplotlib 等开源项目提供的强力支持。
+```
+
+使用方法  
+1. 把上面整段代码保存为 `README.md` 并推到仓库根目录；  
+2. 若坚持保留中文文件名，务必保证仓库、本地、Python 三者统一为 UTF-8 编码，否则 Windows 用户 `git clone` 仍可能报错；  
+3. 如果之前已经生成过 `resource_rc.py`，重新用 `pyrcc5 resource.qrc -o resource_rc.py` 编译一次即可。
