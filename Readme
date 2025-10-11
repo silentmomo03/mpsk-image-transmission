@@ -1,9 +1,82 @@
-# 基于python的图像MPSK传输系统仿真
-## 文件介绍和使用方法
- tttest.py是主控程序
- <br /> resource_rc.py是GUI界面调用资源程序
- <br /> resource.qrc和tttest.ui是qt designer的工程文件
-## 使用图片说明
-car.jpg, R-C.jpg, R-Csmall.jpg, 普朗克jpg是预设的传输图片
-<br /> car分辨率最小，传输运算时间短
-# ！！！不要对tttest.ui文件重构tttest.py,会丢失所有代码，除非你知道你在做什么
+# MPSK-：基于 Python 的图像 MPSK 传输系统仿真
+
+## 📖 项目简介
+
+**MPSK-** 是一款用于图像传输的多相位键控（MPSK）仿真系统，旨在模拟图像在 MPSK 调制下的传输过程。该项目是 2023-2024 学年通信原理课程设计的一部分，使用 Python 和 PyQt 构建，支持图形界面操作。
+
+## 🧩 功能特性
+
+- **图像传输仿真**：支持将图像文件通过 MPSK 调制方式进行传输仿真。
+- **图形用户界面（GUI）**：基于 PyQt 构建，提供直观的操作界面。
+- **支持多种图像格式**：如 JPG、PNG 等。
+- **模块化设计**：易于扩展和修改。
+
+## 🛠 技术栈
+
+- **编程语言**：Python 3.x
+- **图形界面**：PyQt5
+- **调制方式**：MPSK（多相位键控）
+- **其他库**：PyQt5、NumPy、Matplotlib 等
+
+## 📂 目录结构
+```
+.
+├── car.jpg # 预设图像：车
+├── R-C.jpg # 预设图像：R-C
+├── R-Csmall.jpg # 预设图像：R-C（小）
+├── 普朗克.jpg # 预设图像：普朗克
+├── background.jpg # 背景图像
+├── tttest.py # 主控程序
+├── resource_rc.py # GUI 资源调用程序
+├── resource.qrc # Qt Designer 资源文件
+├── tttest.ui # Qt Designer 界面设计文件
+├── requirements.txt # Python 依赖包列表
+└── README.md # 项目说明文件
+```
+---
+
+## 🚀 快速开始
+
+### 1. 克隆仓库
+
+```
+git clone https://github.com/silentmomo03/MPSK-
+cd MPSK-
+```
+
+### 2. 安装依赖
+
+```
+pip install -r requirements.txt
+```
+
+### 3. 运行主控程序
+
+```
+python tttest.py
+```
+
+### 4. 使用说明
+启动程序后，界面将显示图像传输仿真功能。
+
+选择预设图像或自定义图像进行传输仿真。
+
+调整 MPSK 参数，观察仿真结果。
+
+⚠️ 注意：请勿直接修改 tttest.ui 文件，以免丢失界面设计。若需修改界面，请使用 Qt Designer 进行操作。
+
+## 📈 实验结果
+仿真图像：car.jpg、R-C.jpg、R-Csmall.jpg、普朗克.jpg
+
+仿真过程：通过 GUI 选择图像，调整 MPSK 参数，观察传输效果。
+
+## 📜 许可证
+本项目采用 MIT 许可证。
+
+## 🧑‍💻 作者与联系方式
+作者：@silentmomo03
+
+联系方式：请通过 GitHub Issues 或 邮箱 联系我。
+
+## 🙏 致谢
+感谢 PyQt5、NumPy 和 Matplotlib 等开源库的支持，使本项目得以顺利完成。
