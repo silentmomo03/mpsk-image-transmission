@@ -36,8 +36,8 @@ python tttest.py
 Use a Python 3.10 virtual environment on a computer with a graphical desktop. The project pins [NumPy 1.21.6](https://pypi.org/project/numpy/1.21.6/), which supports Python 3.7–3.10.
 
 ```bash
-git clone https://github.com/silentmomo03/MPSK-.git
-cd MPSK-
+git clone https://github.com/silentmomo03/mpsk-image-transmission.git
+cd mpsk-image-transmission
 python -m pip install -r requirements.txt scikit-commpy==0.8.0
 python tttest.py
 ```
@@ -85,6 +85,6 @@ The app saves results in the working directory. Copy them elsewhere before the n
 > **Important**  
 > If you regenerate the interface with `pyuic5`, write it to a separate file. Overwriting `tttest.py` will erase the simulation code and event handlers.
 
-For questions or suggestions, [open an issue](https://github.com/silentmomo03/MPSK-/issues).
+For questions or suggestions, [open an issue](https://github.com/silentmomo03/mpsk-image-transmission/issues).
 
 © 2023–2024 [silentmomo03](https://github.com/silentmomo03)
